@@ -1,6 +1,7 @@
 # Ignore sensitive information
-*.env
+.env
 *.config
+*.db
 
 # Ignore user-specific files
 *.log

@@ -1,0 +1,142 @@
+openapi: 3.0.0
+info:
+  title: Face Detection API
+  description: API for authenticating users and managing face detection requests.
+  version: "1.0.0"
+servers:
+  - url: http://localhost:3001/api
+paths:
+  /health-check:
+      get:
+        summary: Health Check
+        description: Returns a simple message indicating the service is alive.
+        responses:
+          '200':
+            description: Service is alive
+            content:
+              text/plain:
+                schema:
+                  type: string
+                  example: I am alive
+  /auth/signup:
+    post:
+      summary: Register a new user
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: User registered successfully
+        '400':
+          description: Bad request
+  /auth/login:
+    post:
+      summary: Login for existing users
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: User logged in successfully
+        '401':
+          description: Unauthorized
+  /face-detection:
+    get:
+      summary: Get face detection requests
+      tags:
+        - Face Detection
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FaceDetectionRequest'
+        '401':
+          description: Unauthorized
+    post:
+      summary: Create a face detection request
+      tags:
+        - Face Detection
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                picture:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Face detection request created
+        '401':
+          description: Unauthorized
+  /face-detection/:id:
+    delete:
+      summary: Delete a face detection request
+      tags:
+        - Face Detection
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The id of the face detection request to delete
+      responses:
+        '200':
+          description: Face detection request deleted
+        '401':
+          description: Unauthorized
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    FaceDetectionRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        imageUrl:
+          type: string

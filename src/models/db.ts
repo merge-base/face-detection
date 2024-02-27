@@ -4,7 +4,7 @@ import {logger} from '../config/logger.config';
 const sqlite = sqlite3.verbose();
 
 // Connect to the SQLite database
-const db = new sqlite.Database('./face_detection.db', (err) => {
+const db = new sqlite.Database('./face_detection.db', (err: Error | null) => {
   if (err) {
     logger.error('Error opening database', err.message);
   } else {
@@ -15,7 +15,7 @@ const db = new sqlite.Database('./face_detection.db', (err) => {
       status TEXT NOT NULL,
       user_id INTEGER,
       result INTEGER
-    )`, (err) => {
+    )`, (err: Error | null) => {
       if (err) {
         logger.error('Error creating face_detection_requests table', err.message);
       } else {
@@ -28,7 +28,7 @@ const db = new sqlite.Database('./face_detection.db', (err) => {
       username TEXT UNIQUE NOT NULL,
       password TEXT NOT NULL,
       token TEXT
-    )`, (err) => {
+    )`, (err: Error | null) => {
       if (err) {
         logger.error('Error creating users table', err.message);
       } else {

@@ -18,26 +18,26 @@ declare global {
   }
 }
 
-const authenticateToken = (req: Request, res: Response, next: NextFunction): void => {
+const authenticateToken = (req: Request, res: Response, next: NextFunction) => {
     const authHeader = req.headers.authorization;
     const token = authHeader?.split(' ')[1];
 
     if (!token) {
-        res.sendStatus(401);
-        return;
+       return  res.sendStatus(401);
+        
     }
     
     const jwtSecretKey = process.env.JWT_SECRET_KEY;
     if (!jwtSecretKey) {
         logger.error("JWT secret key is not defined in .env file.");
-        res.sendStatus(500);
-        return;
+        return res.sendStatus(500);
+
     }
 
     jwt.verify(token, jwtSecretKey, (err, user) => {
         if (err) {
-            res.sendStatus(403);
-            return;
+            return res.sendStatus(403);
+            
         }
     
         req.user = user as JwtPayload;
@@ -46,4 +46,4 @@ const authenticateToken = (req: Request, res: Response, next: NextFunction): voi
     
 };
 
-export default authenticateToken;
+module.exports = authenticateToken;

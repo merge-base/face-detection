@@ -1,0 +1,16 @@
+# Ignore sensitive information
+*.env
+*.config
+
+# Ignore user-specific files
+*.log
+*.swp
+*.DS_Store
+
+# Ignore build artifacts and output
+/bin
+/build
+/dist
+
+# Ignore third-party libraries and dependencies
+/node_modules

@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  opencv-service:
+    build: .
+    restart: always
+    volumes:
+      - "./src:/app/src"
+      - "./.env:/app/.env"
+      - "./src/docs:/app/docs"
+    ports:
+      - "3001:3000"
